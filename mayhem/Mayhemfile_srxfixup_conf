@@ -1,0 +1,11 @@
+project: savantenvs/ps2sdk
+target: srxfixup_conf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/srxfixup_conf/testsuite
+cmds:
+  # The fuzzed input is the -c config file (readconf.c tokenizer/tree builder); the ELF is a fixed fixture.
+  # mayhem-lint: ok-image-path (the fixture ELF is only read; the output "out" is relative to the writable cwd)
+  # srxfixup takes options anywhere; @@ is last, as in Mayhemfile_srxfixup (output is byte-identical to `-c @@` first).
+  - cmd: /mayhem/srxfixup --allow-zero-text -o out /mayhem/mayhem/tests/fixtures/module.o -c @@
+    timeout: 10
